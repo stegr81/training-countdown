@@ -44,19 +44,19 @@
         </div>
 
         <div class="settings-row">
-          <div class="timing">
-            <label for="mode">Count down by</label>
-            <select id="mode">
-              <option value="duration">Duration</option>
-              <option value="time">Time of day</option>
-            </select>
-          </div>
+          <fieldset class="timing">
+            <legend>Count down by</legend>
+            <div class="mode-options">
+              <label><input type="radio" name="timer-mode" value="duration" checked> Duration</label>
+              <label><input type="radio" name="timer-mode" value="time"> Specific time</label>
+            </div>
+          </fieldset>
           <div class="timing" id="duration-field">
             <label for="duration">Minutes</label>
             <input id="duration" type="number" min="1" max="1440" step="1" value="15" required>
           </div>
           <div class="timing" id="time-field" hidden>
-            <label for="target-time">Start or return at</label>
+            <label for="target-time">End time (local)</label>
             <input id="target-time" type="time" required disabled>
           </div>
         </div>

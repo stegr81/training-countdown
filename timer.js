@@ -9,7 +9,7 @@ const presets = {
 
 const setup = document.querySelector("#setup");
 const settings = document.querySelector("#settings");
-const mode = document.querySelector("#mode");
+const mode = setup.elements.namedItem("timer-mode");
 const duration = document.querySelector("#duration");
 const targetTime = document.querySelector("#target-time");
 const durationField = document.querySelector("#duration-field");
@@ -159,9 +159,10 @@ for (const button of presetButtons) {
 }
 
 setup.addEventListener("input", event => {
-  if (event.target === mode) updateMode();
-  if (event.target === mode || event.target === duration) selectPreset(null);
-  if (event.target.matches("input, select")) clearTimer();
+  const changedMode = event.target.name === "timer-mode";
+  if (changedMode) updateMode();
+  if (changedMode || event.target === duration) selectPreset(null);
+  if (event.target.matches("input")) clearTimer();
 });
 
 setup.addEventListener("submit", event => {

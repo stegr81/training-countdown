@@ -35,7 +35,7 @@ body {
     linear-gradient(180deg, #080d17a8, #08101d35 45%, #080d17ee);
 }
 
-button, input, select { font: inherit; }
+button, input { font: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid #e1f6ff; outline-offset: 4px; }
 
@@ -151,7 +151,7 @@ legend { margin-bottom: .85rem; padding: 0; font-size: 1.15rem; font-weight: 650
 .settings-row, .messages { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
 .settings-row { margin-top: .85rem; }
 .timing, .messages label { display: grid; min-width: 0; gap: .35rem; }
-input, select {
+input:not([type="radio"]) {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -161,12 +161,21 @@ input, select {
   background: #0f1725;
   color: #f5f7fb;
 }
-select {
-  appearance: none;
-  padding-right: 2.25rem;
-  background: linear-gradient(45deg, transparent 50%, var(--muted) 50%) right 1.2rem center / .35rem .35rem no-repeat,
-    linear-gradient(135deg, var(--muted) 50%, transparent 50%) right .85rem center / .35rem .35rem no-repeat #0f1725;
+.timing legend { margin-bottom: .35rem; color: var(--muted); font-size: .875rem; font-weight: normal; }
+.mode-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+.mode-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #0f1725;
+  cursor: pointer;
 }
+.mode-options label:has(:checked) { border-color: #9fcddb; background: #243c4e; color: inherit; }
+.mode-options input { margin: 0; accent-color: var(--accent); }
 details { margin-top: .75rem; }
 summary { width: fit-content; padding: .35rem 0; color: var(--muted); font-size: .875rem; }
 .messages { margin: .5rem 0 .25rem; }
@@ -200,11 +209,7 @@ html:fullscreen .timer { font-size: clamp(2.6rem, 16vw, 16rem); }
   .local-clock { grid-area: time; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: .45rem; }
   #fullscreen { grid-area: fullscreen; }
   .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .messages { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 330px) {
-  .settings-row { grid-template-columns: 1fr; }
+  .settings-row, .messages { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

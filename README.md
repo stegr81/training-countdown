@@ -6,7 +6,7 @@ A browser timer for training breaks and course starts.
 
 ## Using the timer
 
-- Choose a preset, adjust the number of minutes or select a local time of day, then start the countdown. The time-of-day picker uses the next occurrence of the selected time.
+- Choose a preset or select **Duration** to enter minutes or **Specific time** to enter a local end time. Select **Start countdown**. If the selected time has already passed today, the timer counts down to that time tomorrow.
 - Open **Custom messages** to edit the title and the message displayed when time is up. Duration timers support pause and resume. The local clock continues updating after the countdown finishes.
 - Use **Fullscreen** when presenting. The background changes every 45 seconds, and you can pause the rotation or change images manually. Automatic rotation starts paused when the browser requests reduced motion.
 
