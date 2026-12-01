@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1320">
+  <meta name="description" content="A fullscreen timer for course starts and training breaks.">
+  <title>Training Countdown</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="timer.js" defer></script>
+</head>
+<body>
+  <div class="scenery" aria-hidden="true">
+    <img class="visible" src="assets/alpine-night.webp" alt="" fetchpriority="high">
+    <img src="assets/silverthorne.webp" alt="" fetchpriority="low">
+    <img src="assets/dolomites.webp" alt="" fetchpriority="low">
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="clock-icon" aria-hidden="true"></span>Training Countdown</div>
+    <div class="header-controls">
+      <div class="local-clock"><span>Local time</span><time id="local-time">--:--:--</time></div>
+      <button class="utility" type="button" id="fullscreen" hidden>Fullscreen</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="display" aria-labelledby="timer-title">
+      <h1 id="timer-title">Coffee break</h1>
+      <div id="timer" class="timer" role="timer">00:15:00</div>
+      <p id="timer-status" role="status">Ready to start</p>
+      <progress id="progress" max="1" value="0" aria-label="Elapsed time"></progress>
+    </section>
+
+    <form class="setup" id="setup">
+      <fieldset id="settings">
+        <legend>Set your countdown</legend>
+        <div class="presets" role="group" aria-label="Timer presets">
+          <button type="button" data-preset="short" aria-pressed="false"><strong>5 min</strong><span>Short break</span></button>
+          <button type="button" data-preset="coffee" aria-pressed="true"><strong>15 min</strong><span>Coffee break</span></button>
+          <button type="button" data-preset="lunch" aria-pressed="false"><strong>30 min</strong><span>Lunch break</span></button>
+          <button type="button" data-preset="course" aria-pressed="false"><strong>Start time</strong><span>Course start</span></button>
+        </div>
+
+        <div class="settings-row">
+          <div class="timing">
+            <label for="mode">Count down by</label>
+            <select id="mode">
+              <option value="duration">Duration</option>
+              <option value="time">Time of day</option>
+            </select>
+          </div>
+          <div class="timing" id="duration-field">
+            <label for="duration">Minutes</label>
+            <input id="duration" type="number" min="1" max="1440" step="1" value="15" required>
+          </div>
+          <div class="timing" id="time-field" hidden>
+            <label for="target-time">Start or return at</label>
+            <input id="target-time" type="time" required disabled>
+          </div>
+        </div>
+
+        <details>
+          <summary>Custom messages</summary>
+          <div class="messages">
+            <label>Timer title<input id="message" value="Coffee break" maxlength="64"></label>
+            <label>When time is up<input id="completion" value="Welcome back!" maxlength="80"></label>
+          </div>
+        </details>
+      </fieldset>
+      <div class="actions">
+        <button class="primary" id="start" type="submit">Start countdown</button>
+        <button class="secondary" id="reset" type="button" hidden>Reset</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="backdrop-controls" aria-label="Background controls">
+    <button type="button" id="rotation" class="utility">Pause rotation</button>
+    <button type="button" id="next-background" class="utility">Next background</button>
+  </footer>
+</body>
+</html>
