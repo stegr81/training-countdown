@@ -29,7 +29,7 @@
   <main>
     <section class="display" aria-labelledby="timer-title">
       <h1 id="timer-title">Coffee break</h1>
-      <div id="timer" class="timer" role="timer">00:15:00</div>
+      <div id="timer" class="timer" role="timer">00:20:00</div>
       <p id="timer-status" role="status">Ready to start</p>
       <progress id="progress" max="1" value="0" aria-label="Elapsed time"></progress>
     </section>
@@ -38,9 +38,9 @@
       <fieldset id="settings">
         <legend>Set your countdown</legend>
         <div class="presets" role="group" aria-label="Timer presets">
-          <button type="button" data-preset="short" aria-pressed="false"><strong>5 min</strong><span>Short break</span></button>
-          <button type="button" data-preset="coffee" aria-pressed="true"><strong>15 min</strong><span>Coffee break</span></button>
-          <button type="button" data-preset="lunch" aria-pressed="false"><strong>30 min</strong><span>Lunch break</span></button>
+          <button type="button" data-preset="short" aria-pressed="false"><strong>10 min</strong><span>Short break</span></button>
+          <button type="button" data-preset="coffee" aria-pressed="true"><strong>20 min</strong><span>Coffee break</span></button>
+          <button type="button" data-preset="lunch" aria-pressed="false"><strong>1 hour</strong><span>Lunch break</span></button>
           <button type="button" data-preset="course" aria-pressed="false"><strong>Start time</strong><span>Course start</span></button>
         </div>
 
@@ -54,7 +54,7 @@
           </fieldset>
           <div class="timing" id="duration-field">
             <label for="duration">Minutes</label>
-            <input id="duration" type="number" min="1" max="1440" step="1" value="15" required>
+            <input id="duration" type="number" min="1" max="1440" step="1" value="20" required>
           </div>
           <div class="timing" id="time-field" hidden>
             <label for="target-time">End time (local)</label>

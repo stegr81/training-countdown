@@ -1,9 +1,9 @@
 "use strict";
 
 const presets = {
-  short: { minutes: 5, title: "Short break", completion: "Welcome back!" },
-  coffee: { minutes: 15, title: "Coffee break", completion: "Welcome back!" },
-  lunch: { minutes: 30, title: "Lunch break", completion: "Welcome back!" },
+  short: { minutes: 10, title: "Short break", completion: "Welcome back!" },
+  coffee: { minutes: 20, title: "Coffee break", completion: "Welcome back!" },
+  lunch: { minutes: 60, title: "Lunch break", completion: "Welcome back!" },
   course: { title: "Course start", completion: "Welcome to the course!" },
 };
 
