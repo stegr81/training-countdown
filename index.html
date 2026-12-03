@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1320">
+  <meta name="theme-color" content="#0d0c25">
   <meta name="description" content="A fullscreen timer for course starts and training breaks.">
   <title>Training Countdown</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="timer.js" defer></script>
 </head>
 <body>
   <div class="scenery" aria-hidden="true">
-    <img class="visible" src="assets/alpine-night.webp" alt="" fetchpriority="high">
-    <img src="assets/silverthorne.webp" alt="" fetchpriority="low">
-    <img src="assets/dolomites.webp" alt="" fetchpriority="low">
+    <img class="visible" src="assets/alpine-night-pixel.webp" alt="" fetchpriority="high">
+    <img src="assets/silverthorne-pixel.webp" alt="" fetchpriority="low">
+    <img src="assets/dolomites-pixel.webp" alt="" fetchpriority="low">
   </div>
 
   <header class="topbar">
-    <div class="brand"><span class="clock-icon" aria-hidden="true"></span>Training Countdown</div>
+    <div class="brand"><a href="https://stegr.uk/">STEGR.UK</a><span>Training Countdown</span></div>
     <div class="header-controls">
       <div class="local-clock"><span>Local time</span><time id="local-time">--:--:--</time></div>
       <button class="utility" type="button" id="fullscreen" hidden>Fullscreen</button>
